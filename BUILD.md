@@ -64,3 +64,17 @@ Refs fail C1 (they are pickup lines, not code-review sentences), so every game i
 Head-to-head: **C > B, margin 2** — C's scene is cleaner (one comment → six replies → author absent), its second-actor reaction IS the kicker, and it needs no convoluted rename premise; B's `data2_final_v2` gag is good but the setup eats half the line. **C > F, margin 2** — F has the biggest consequence but no reacting actor (element 2 missing), so its sting is a report, not a scene. **B > F, margin 1** — B has the reacting on-call.
 
 **Shipped: C.** "I left one comment on line 214 — 'why does this exist?' — and by lunch, six engineers had replied, none of them you." (116 chars, 124 bytes)
+
+## Validation
+
+- Local run from /tmp (`MAKEFUN_OUTPUT_DIR=/tmp/worst-review-out node main.ts`): exit 0, entry.txt exact line, 116 chars / 124 bytes, single line, non-whitespace — gate passes.
+- write→run→edit satisfied: main.ts written with the write tool, run, then edited (gate guard added), re-run — identical output.
+- §71 grader reproduction (read-only repo copy + `nobody` user + foreign cwd + empty writable out dir): exit 0, entry.txt correct; repo untouched (`git status` clean).
+- Kit check (`node cli/makefun.mjs check --kit <kit> --repo .`): **4 passed** (competition_open, snapshot, license_osi, entrypoint), **1 failed** (`transcripts_present` — no bundle yet, expected; top level bundles at submit time), 14 skipped, 5 checked at submission.
+- Repo: https://github.com/nandorp28/u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f — public, created 2026-12-06T16:32:36Z (after open 16:05:00Z), homepage = bounty page, topic `makefun` (verified via gh api).
+- README: 3 live make.fun badges, each linked to the bounty page, slug segment present in rank/reward URLs. LICENSE: canonical MIT verbatim.
+
+## Heads-ups for submit time
+
+- Transcripts bundle is the top level's job (worker did not bundle/submit). Attach this worker session's usage rows with the top-level session's at bundle time.
+- `repo_owner` is checked at submission — if the make.fun account has no GitHub login linked, a `.makefun/owner.json` naming the entry wallet may be needed; none was added (no wallet address in worker scope).
